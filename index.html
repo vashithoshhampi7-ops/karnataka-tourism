@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karnataka Tourism — Every Place Has a Story</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="home" data-role="traveler">
+  <!-- 2-SECOND WELCOME SPLASH (PLAYS ON LOGIN / INITIAL ENTRY) -->
+  <div id="welcomeSplash" class="welcome-splash hidden">
+    <div class="splash-inner">
+      <div class="splash-logo-wrap">
+        <img
+          src="images/logo.png"
+          alt="Karnataka Tourism Logo"
+          class="splash-logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <div class="brand-badge brand-badge-lg" style="display:none;">KT</div>
+      </div>
+      <div class="flip-flop-text">Welcome to Karnataka Tourism</div>
+      <div class="splash-sub">ಕರ್ನಾಟಕ ಪ್ರವಾಸೋದ್ಯಮಕ್ಕೆ ಸ್ವಾಗತ</div>
+    </div>
+  </div>
+
+  <!-- LOGIN / SIGN-UP GATE -->
+  <section id="authView" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <img
+          src="images/logo.png"
+          alt="Karnataka Tourism Logo"
+          class="auth-logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <div class="brand-badge brand-badge-lg" style="display:none;">KT</div>
+      </div>
+
+      <h1 class="auth-title">Karnataka Tourism</h1>
+      <p class="auth-subtitle">Every Place Has a Story • ಒಂದು ರಾಜ್ಯ ಹಲವು ಜಗತ್ತು</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">Create Account</button>
+      </div>
+
+      <form id="authForm" class="form-stack">
+        <div id="authNameGroup" class="hidden">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g., Arjun Rao" />
+        </div>
+
+        <div>
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" placeholder="e.g., traveler@gmail.com" required />
+        </div>
+
+        <div>
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Enter password (min 6 chars)" required />
+        </div>
+
+        <div class="role-row role-row-3">
+          <label class="role-pill">
+            <input type="radio" name="authRole" value="traveler" checked />
+            <span>Traveler</span>
+          </label>
+          <label class="role-pill">
+            <input type="radio" name="authRole" value="guide" />
+            <span>Local Guide</span>
+          </label>
+          <label class="role-pill">
+            <input type="radio" name="authRole" value="roomOwner" />
+            <span>Guest House</span>
+          </label>
+        </div>
+
+        <!-- EXTRA SIGNUP DETAILS FOR LOCAL GUIDE / GUEST HOUSE -->
+        <div id="partnerExtraGroup" class="hidden form-stack">
+          <div>
+            <label for="partnerRegion">Operating Region</label>
+            <select id="partnerRegion">
+              <option value="hampi">Hampi</option>
+              <option value="badami">Badami Circuit</option>
+              <option value="hoysala">Hoysala &amp; Heritage</option>
+              <option value="mysuru">Mysuru &amp; Wildlife</option>
+              <option value="malnad">Malnad &amp; Waterfalls</option>
+              <option value="coastal">Coastal Karnataka</option>
+            </select>
+          </div>
+          <div id="guideLangGroup" class="hidden">
+            <label for="guideLangInput">Languages Spoken</label>
+            <input type="text" id="guideLangInput" placeholder="e.g., Kannada, English, Hindi" />
+          </div>
+          <div id="roomPropertyGroup" class="hidden">
+            <label for="roomPropertyInput">Guest House Name</label>
+            <input type="text" id="roomPropertyInput" placeholder="e.g., Hampi Heritage Guest House" />
+          </div>
+        </div>
+
+        <div id="authError" class="error-box hidden"></div>
+        <button type="submit" class="btn-accent full-w" id="authSubmitBtn">Sign In to Karnataka Tourism</button>
+      </form>
+
+      <div class="auth-divider"><span>OR</span></div>
+
+      <button type="button" class="btn-text-link" id="guestContinueBtn">
+        Continue as Guest Traveler →
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="appShell" class="hidden">
+    <!-- ROLE INDICATOR BANNER -->
+    <div class="role-banner" id="roleBanner">
+      <div class="container role-banner-inner">
+        <span id="roleBannerText">Logged in as: Traveler</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="loyalty-chip" id="loyaltyBannerChip">Completed Tours: 0/2 (30% off 3rd tour)</span>
+          <button type="button" class="btn-role-switch" id="switchRoleBtn">Switch Account / Logout</button>
+          <button type="button" class="btn-role-delete" id="deleteAccountBtn" title="Clear local session">Clear Local Session</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand" id="goHomeBtn" role="button" tabindex="0" title="Go to Home">
+          <div class="brand-media">
+            <img
+              src="images/logo.png"
+              alt="Karnataka Tourism Logo"
+              class="brand-logo-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <div class="brand-badge" style="display:none;">KT</div>
+          </div>
+          <div>
+            <div class="brand-name">Karnataka Tourism</div>
+            <div class="brand-sub" id="userGreeting">Every Place Has a Story</div>
+          </div>
+        </div>
+
+        <nav class="nav-actions">
+          <button class="btn-nav" id="langToggleBtn" title="Switch Language">ಕನ್ನಡ</button>
+          <button class="btn-nav" id="openReviewsNavBtn" data-i18n="navReviews">Reviews</button>
+          <button class="btn-nav hidden" id="openGuideBtn" data-i18n="navGuide">Local Guide</button>
+          <button class="btn-nav hidden" id="openRoomOwnerBtn">Guest House</button>
+          <button class="btn-nav hidden" id="openAdminBtn">
+            <span data-i18n="navAdmin">Admin</span>
+            <span class="badge-dot hidden" id="adminPendingBadge">0</span>
+          </button>
+          <button class="btn-nav" id="openReceiptsBtn" title="Bookings & Receipts">
+            🧾 (<span id="receiptCount">0</span>)
+          </button>
+          <button class="btn-nav" id="openNotifBtn" title="Notifications">
+            🔔 (<span id="notifCount">0</span>)
+          </button>
+          <button class="btn-nav" id="openWishlistBtn" title="Saved Wishlist">
+            ♥ (<span id="wishlistCount">0</span>)
+          </button>
+          <button class="btn-nav" id="logoutBtn" title="Sign out" data-i18n="navLogout">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-wrap">
+      <!-- HOME VIEW -->
+      <section id="homeView">
+        <div class="hero-box hero-flag-bg">
+          <div class="hero-overlay">
+            <div class="hero-content">
+              <span class="hero-pill" data-i18n="heroPill">Interactive &amp; Satellite Maps • Verified Local Guides</span>
+              <h1 data-i18n="heroTitle">Explore Karnataka Region by Region</h1>
+              <p data-i18n="heroDesc">
+                Complete 2 full tours and unlock <strong>30% OFF your 3rd tour</strong>! Select a region or search any single spot below.
+              </p>
+              <form class="search-bar" id="searchForm">
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search a spot (e.g., Virupaksha Temple) or a region (e.g., Hampi)..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-accent" data-i18n="searchBtn">Go</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 data-i18n="exploreRegions">Explore Regions</h2>
+          <span class="muted" data-i18n="exploreSub">Prices shown are per person • 30% off your 3rd tour after 2 completed tours</span>
+        </div>
+        <div class="region-grid" id="regionGrid"></div>
+
+        <!-- REVIEWS SECTION -->
+        <section class="panel-soft reviews-section" id="reviewsSection">
+          <div class="section-head">
+            <div>
+              <h2 data-i18n="reviewsTitle">Traveler Reviews &amp; Feedback</h2>
+              <p class="muted" id="reviewSummaryText">Share your experience about any tour, spot, or local guide.</p>
+            </div>
+            <button class="btn-primary" id="openReviewModalBtn" data-i18n="writeReview">+ Write a Review</button>
+          </div>
+          <div class="reviews-grid" id="reviewsGrid"></div>
+        </section>
+      </section>
+
+      <!-- SPOT DETAIL VIEW -->
+      <section id="spotDetailView" class="hidden">
+        <button class="btn-back" id="backFromSpotBtn" data-i18n="backExplore">← Back to Explore</button>
+        <div class="spot-detail-card" id="spotDetailContainer"></div>
+
+        <!-- MAP WITH ROAD + SATELLITE TOGGLE -->
+        <div class="map-panel" id="spotMapPanel">
+          <div class="map-panel-head">
+            <div>
+              <h3 id="spotMapTitle">Location Map</h3>
+              <p class="muted" data-i18n="mapHint">Switch between Road Map and Satellite view without leaving Karnataka Tourism.</p>
+            </div>
+            <div class="map-controls">
+              <button type="button" class="btn-map-mode active" id="spotRoadMapBtn" onclick="setMapMode('spot', 'm')">Road Map</button>
+              <button type="button" class="btn-map-mode" id="spotSatMapBtn" onclick="setMapMode('spot', 'k')">Satellite</button>
+              <a class="btn-primary" id="spotExternalMapLink" target="_blank" rel="noopener" data-i18n="openGoogleMaps">Open in Google Maps ↗</a>
+            </div>
+          </div>
+          <iframe
+            id="spotMapIframe"
+            class="map-iframe"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- RELATED SPOTS (HIDDEN ON DIRECT SPOT SEARCH) -->
+        <div id="spotRelatedWrapper">
+          <div class="section-head" style="margin-top: 28px;">
+            <div>
+              <h2 id="spotRegionHeading">More in this Region</h2>
+              <p class="muted">Explore the rest of the itinerary or book the full region package.</p>
+            </div>
+            <button class="btn-primary" id="openFullRegionFromSpotBtn" data-i18n="openFullRegion">Open Full Region</button>
+          </div>
+          <div class="spots-grid" id="spotRelatedGrid"></div>
+        </div>
+      </section>
+
+      <!-- REGION VIEW -->
+      <section id="regionView" class="hidden">
+        <div class="region-nav-bar">
+          <button class="btn-back" id="backToHomeBtn" style="margin-bottom:0;" data-i18n="allRegions">← All Regions</button>
+          <div class="region-arrow-group">
+            <button class="btn-outline" id="prevRegionBtn" title="Previous Region (← Key)" data-i18n="prevRegion">← Previous Region</button>
+            <button class="btn-primary" id="nextRegionBtn" title="Next Region (→ Key)" data-i18n="nextRegion">Next Region →</button>
+          </div>
+        </div>
+
+        <div class="region-hero">
+          <img id="regionHeroImg" alt="Region cover" />
+          <div class="region-hero-overlay">
+            <span class="theme-chip" id="regionThemeChip"></span>
+            <h2 id="regionHeroTitle"></h2>
+            <p id="regionHeroDesc"></p>
+            <div class="region-hero-actions">
+              <button class="btn-accent" id="bookRegionBtn" data-i18n="bookRegion">Book This Region Package</button>
+              <a class="btn-ghost-light" id="regionMapLink" target="_blank" rel="noopener" data-i18n="openGoogleMaps">Open in Google Maps ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAP WITH ROAD + SATELLITE TOGGLE -->
+        <div class="map-panel">
+          <div class="map-panel-head">
+            <div>
+              <h3 id="regionMapTitle">Region Overview Map</h3>
+              <p class="muted" data-i18n="mapHint">Switch between Road Map and Satellite view without leaving Karnataka Tourism.</p>
+            </div>
+            <div class="map-controls">
+              <button type="button" class="btn-map-mode active" id="regionRoadMapBtn" onclick="setMapMode('region', 'm')">Road Map</button>
+              <button type="button" class="btn-map-mode" id="regionSatMapBtn" onclick="setMapMode('region', 'k')">Satellite</button>
+              <a class="btn-outline" id="regionMapLinkSecondary" target="_blank" rel="noopener" data-i18n="getDirections">Get Directions ↗</a>
+            </div>
+          </div>
+          <iframe
+            id="regionMapIframe"
+            class="map-iframe"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="section-head">
+          <h2 data-i18n="spotsItinerary">Spots &amp; Itinerary</h2>
+          <span class="muted">Displayed prices are per single person • Click any photo to zoom</span>
+        </div>
+        <div class="spots-grid" id="regionSpotsGrid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong>Karnataka Tourism</strong> — Every Place Has a Story</div>
+        <div class="muted">30% Loyalty Discount after 2 Completed Tours</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOOKING REQUEST MODAL -->
+  <div class="modal-backdrop hidden" id="bookingModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 id="bookingModalTitle">Request Booking</h3>
+        <button class="btn-icon" data-close="bookingModal">✕</button>
+      </div>
+      <form id="bookingForm" class="form-stack">
+        <!-- STEP 1: PEOPLE, ROOMS & DATES -->
+        <div class="step-box">
+          <div class="step-title" data-i18n="step1Title">Step 1: People, Guest House Rooms &amp; Dates</div>
+          <div class="form-row">
+            <div>
+              <label for="bookPeopleCount"><span data-i18n="lblPeople">Number of People</span> <span class="req">*</span></label>
+              <input type="number" id="bookPeopleCount" min="1" max="20" value="1" required />
+            </div>
+            <div>
+              <label for="bookStartDate"><span data-i18n="lblStartDate">Check-in / Start Date</span> <span class="req">*</span></label>
+              <input type="date" id="bookStartDate" required />
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top:8px;">
+            <div id="packageDaysGroup">
+              <label for="bookDaysSelect" data-i18n="lblDuration">Package Duration</label>
+              <select id="bookDaysSelect">
+                <option value="1">1-Day Highlights</option>
+                <option value="2">2-Day Complete</option>
+                <option value="3">3-Day Full Combo</option>
+                <option value="4">4-Day Extended</option>
+              </select>
+            </div>
+            <div>
+              <label for="bookRoomCount"><span data-i18n="lblRooms">Number of Rooms</span> <span class="req">*</span></label>
+              <input type="number" id="bookRoomCount" min="1" max="10" value="1" required />
+            </div>
+          </div>
+
+          <div style="margin-top:8px;">
+            <label for="bookExtraDays" data-i18n="lblExtraDays">Extra Stay Days (+₹800/day guide fee)</label>
+            <input type="number" id="bookExtraDays" min="0" max="10" value="0" />
+          </div>
+          <p class="hint" id="bookingDateHint" style="margin-top:6px;">
+            Base price shown is for <strong>1 person</strong>. No payment is charged until Admin approves your request.
+          </p>
+        </div>
+
+        <!-- STEP 2: LOCAL GUIDE LIST -->
+        <div class="step-box">
+          <div class="step-title" data-i18n="step2Title">Step 2: Choose an Available Local Guide</div>
+          <p class="hint" style="margin-bottom:8px;" data-i18n="step2Hint">Select a Local Guide to unlock available Guest House rooms below.</p>
+          <div id="guideCardsList" class="option-cards-grid"></div>
+        </div>
+
+        <!-- STEP 3: GUEST HOUSE ROOMS LIST -->
+        <div class="step-box hidden" id="roomStepBox">
+          <div class="step-title" data-i18n="step3Title">Step 3: Choose a Guest House Room</div>
+          <div id="roomCardsList" class="option-cards-grid"></div>
+        </div>
+
+        <!-- TRAVELER DETAILS -->
+        <div class="form-row">
+          <div>
+            <label for="bookCustomerName"><span data-i18n="lblYourName">Your Name</span> <span class="req">*</span></label>
+            <input type="text" id="bookCustomerName" placeholder="e.g., Arjun Rao" required />
+          </div>
+          <div>
+            <label for="bookCustomerPhone"><span data-i18n="lblPhone">Phone Number</span> <span class="req">*</span></label>
+            <input type="tel" id="bookCustomerPhone" placeholder="10-digit mobile" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="bookCustomNote" data-i18n="lblNote">Special Requests / Unlisted Nearby Spots</label>
+          <textarea id="bookCustomNote" rows="2" placeholder="Optional pickup point, food preference, or extra spot..."></textarea>
+        </div>
+
+        <div id="loyaltyDiscountBox" class="loyalty-box hidden">
+          🎉 <strong>30% Loyalty Discount Applied!</strong> Thank you for completing 2 full tours with Karnataka Tourism.
+        </div>
+
+        <div class="price-summary-box">
+          <div>
+            <strong data-i18n="lblEstTotal">Estimated Total</strong>
+            <div class="hint" id="priceBreakdownText">1 person • 1 room</div>
+          </div>
+          <strong id="bookPricePreview">₹0</strong>
+        </div>
+
+        <p class="hint" data-i18n="bookingSubmitHint">
+          Your request will be sent to the Admin for review. Once approved, you can pay right inside the Receipts (🧾) tab.
+        </p>
+
+        <div class="error-box hidden" id="dateOverlapError"></div>
+        <button type="submit" class="btn-primary full-w" data-i18n="btnSubmitBooking">Submit Booking Request (Pending Review)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR PAYMENT MODAL (DYNAMIC UPI QR) -->
+  <div class="modal-backdrop hidden" id="paymentModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Complete Payment (UPI / QR)</h3>
+        <button class="btn-icon" data-close="paymentModal">✕</button>
+      </div>
+      <div id="payBookingSummary" class="admin-row" style="margin-bottom:12px;"></div>
+      <div class="qr-layout">
+        <div class="qr-svg-wrap" aria-label="Dynamic UPI QR Code">
+          <img
+            id="dynamicQrImg"
+            alt="UPI Payment QR Code"
+            width="160"
+            height="160"
+            style="display:block;border-radius:8px;background:#fff;"
+          />
+          <div class="hint" style="text-align:center;margin-top:4px;font-size:0.7rem;">Scan with any UPI app</div>
+        </div>
+        <div class="qr-info">
+          <p><strong>UPI ID:</strong> <code>karnatakatourism@upi</code></p>
+          <p><strong>Amount to Pay:</strong> <span id="qrPayAmount">₹0</span></p>
+          <a id="upiDeepLink" class="btn-outline" style="width:100%;font-size:0.82rem;" href="#">Open in UPI App ↗</a>
+          <label for="upiRefInput">UPI Reference / UTR (optional for demo)</label>
+          <input type="text" id="upiRefInput" placeholder="e.g., 435612349876" />
+          <button class="btn-primary full-w" id="confirmPaymentBtn" style="margin-top:8px;">
+            Confirm Payment &amp; Generate Receipt
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS MODAL -->
+  <div class="modal-backdrop hidden" id="notifModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🔔 Notifications</h3>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn-outline" id="clearAllNotifsBtn" style="padding:5px 10px;font-size:0.78rem;">Clear All</button>
+          <button class="btn-icon" data-close="notifModal">✕</button>
+        </div>
+      </div>
+      <div id="notifModalList" class="admin-list"></div>
+    </div>
+  </div>
+
+  <!-- WISHLIST MODAL -->
+  <div class="modal-backdrop hidden" id="wishlistModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Saved Wishlist Spots (♥)</h3>
+        <button class="btn-icon" data-close="wishlistModal">✕</button>
+      </div>
+      <div id="wishlistContainer" class="cart-list"></div>
+    </div>
+  </div>
+
+  <!-- RECEIPTS & APPROVED BILLS MODAL -->
+  <div class="modal-backdrop hidden" id="receiptModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 data-i18n="receiptsTitle">🧾 Bookings &amp; Receipts</h3>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn-outline" id="clearOldReceiptsBtn" style="padding:5px 10px;font-size:0.78rem;">Clear Old Receipts</button>
+          <button class="btn-icon" data-close="receiptModal">✕</button>
+        </div>
+      </div>
+      <div id="receiptListContainer" class="admin-list"></div>
+    </div>
+  </div>
+
+  <!-- LOCAL GUIDE PANEL MODAL -->
+  <div class="modal-backdrop hidden" id="guideModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3>Local Guide Portal</h3>
+          <p class="muted" style="font-size:0.85rem;">Only visible when logged in as Local Guide</p>
+        </div>
+        <button class="btn-icon" data-close="guideModal">✕</button>
+      </div>
+      <div id="guideBookingsList" class="admin-list"></div>
+    </div>
+  </div>
+
+  <!-- GUEST HOUSE PANEL MODAL -->
+  <div class="modal-backdrop hidden" id="roomOwnerModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3>Guest House Portal</h3>
+          <p class="muted" style="font-size:0.85rem;">Manage your room availability and view confirmed stays</p>
+        </div>
+        <button class="btn-icon" data-close="roomOwnerModal">✕</button>
+      </div>
+
+      <div class="admin-row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+        <div>
+          <strong>Room Availability Status</strong>
+          <div class="hint" id="hostAvailText">Your guest house is currently accepting new booking requests.</div>
+        </div>
+        <button type="button" class="btn-approve" id="toggleHostAvailBtn">Accepting Bookings</button>
+      </div>
+
+      <h4>Room Requests &amp; Confirmed Stays</h4>
+      <div id="roomOwnerBookingsList" class="admin-list"></div>
+    </div>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div class="modal-backdrop hidden" id="reviewModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="reviewModalTitle">Write a Review</h3>
+        <button class="btn-icon" data-close="reviewModal">✕</button>
+      </div>
+      <form id="reviewForm" class="form-stack">
+        <div class="form-row">
+          <div>
+            <label for="revName"><span data-i18n="lblYourName">Your Name</span> <span class="req">*</span></label>
+            <input type="text" id="revName" placeholder="e.g., Sneha Kulkarni" required />
+          </div>
+          <div>
+            <label for="revRating" data-i18n="lblRating">Rating</label>
+            <select id="revRating">
+              <option value="5">★★★★★ (5 - Amazing)</option>
+              <option value="4">★★★★☆ (4 - Very Good)</option>
+              <option value="3">★★★☆☆ (3 - Good)</option>
+              <option value="2">★★☆☆☆ (2 - Fair)</option>
+              <option value="1">★☆☆☆☆ (1 - Needs Work)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="revTarget" data-i18n="lblRevTarget">Region / Spot / Local Guide</label>
+          <input type="text" id="revTarget" placeholder="e.g., Matanga Hill, Hampi" required />
+        </div>
+        <div>
+          <label for="revComment"><span data-i18n="lblRevComment">Your Feedback</span> <span class="req">*</span></label>
+          <textarea id="revComment" rows="3" placeholder="Tell others how your trip and guide were..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-w" data-i18n="btnSubmitReview">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD MODAL (ONLY SHOWN TO SERVER-VERIFIED ADMIN) -->
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <div>
+          <h3>Admin Dashboard</h3>
+          <p class="muted" style="font-size:0.85rem;">Approve bookings, send bills, verify new Local Guides &amp; Guest Houses, manage old receipts &amp; notifications</p>
+        </div>
+        <button class="btn-icon" data-close="adminModal">✕</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Site Visits</span>
+          <strong id="kpiVisits">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Pending / Awaiting Pay / Paid</span>
+          <strong id="kpiStatusMix">0 / 0 / 0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Confirmed Revenue</span>
+          <strong id="kpiTotal">₹0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Guide (60%) • Guest House (25%) • Platform (15%)</span>
+          <strong id="kpiSplitLine" style="font-size:0.95rem;">₹0 • ₹0 • ₹0</strong>
+        </div>
+      </div>
+
+      <div class="admin-columns">
+        <div>
+          <h4>1. Booking Requests Queue</h4>
+          <div id="adminBookingsList" class="admin-list"></div>
+
+          <h4 style="margin-top:18px;">2. New Local Guide &amp; Guest House Signups (Admin Only)</h4>
+          <div id="adminMembersList" class="admin-list"></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h4>Notifications Log</h4>
+            <button type="button" class="btn-outline" id="adminClearNotifsBtn" style="padding:3px 9px;font-size:0.74rem;">Clear All</button>
+          </div>
+          <div id="adminNotifsList" class="admin-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox hidden" id="imageLightbox">
+    <div class="lightbox-toolbar">
+      <span id="lightboxCaption">Photo Preview</span>
+      <div class="lightbox-controls">
+        <button type="button" class="btn-lb" id="lbPrevBtn" title="Previous Photo (←)">◀ Prev</button>
+        <button type="button" class="btn-lb" id="lbNextBtn" title="Next Photo (→)">Next ▶</button>
+        <button type="button" class="btn-lb" id="lbZoomOutBtn" title="Zoom Out">−</button>
+        <button type="button" class="btn-lb" id="lbResetBtn" title="Reset Zoom">100%</button>
+        <button type="button" class="btn-lb" id="lbZoomInBtn" title="Zoom In">+</button>
+        <button type="button" class="btn-lb btn-lb-close" id="lbCloseBtn" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" class="lb-side-arrow lb-side-prev" id="lbSidePrevBtn" aria-label="Previous image">‹</button>
+      <img id="lightboxImg" alt="Zoomed spot photo" />
+      <button type="button" class="lb-side-arrow lb-side-next" id="lbSideNextBtn" aria-label="Next image">›</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-backend.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
